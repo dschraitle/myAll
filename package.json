@@ -1,0 +1,33 @@
+{
+    "author": "Schraitle",
+    "dependencies": {},
+    "keywords": [
+        "pebble-app"
+    ],
+    "name": "dave-s-all",
+    "pebble": {
+        "displayName": "Dave's All",
+        "enableMultiJS": true,
+        "manifestVersion": 2,
+        "messageKeys": [
+            "dummy"
+        ],
+        "projectType": "moddable",
+        "resources": {
+            "media": []
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "emery",
+            "gabbro"
+        ],
+        "usesPermissions": [
+            "WatchMicrophone"
+        ],
+        "uuid": "f2608201-33a8-449a-91c1-c86ea319602d",
+        "watchapp": {
+            "watchface": false
+        }
+    },
+    "version": "1.0.0"
+}
