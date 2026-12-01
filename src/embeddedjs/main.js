@@ -1,6 +1,6 @@
 import Dictation from "pebble/dictation"
 import {Menu, Item} from "menu";
-import {saveNote} from 'notes'
+import {saveNote, clearNotes} from 'notes'
   
 console.log("hello, dave");
 
@@ -30,7 +30,8 @@ const MenuApp = Application.template($ => ({
         new Item("Test Note", () => saveNote(`new note ${new Date().toLocaleString()}`)),
         new Item("X-View Notes"), 
         new Item("X-Delete Note"), 
-        new Item("X-Todoist Task")
+        new Item("X-Todoist Task"),
+        new Item("Clear Storage", clearNotes)
       ],
       onSelect(item, index) {
         item.onSelect();

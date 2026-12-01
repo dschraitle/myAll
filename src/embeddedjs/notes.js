@@ -29,3 +29,8 @@ function logNotes() {
   console.log('notes:')
   notes.forEach(note=>{console.log(note)})
 }
+
+export function clearNotes() {
+  console.log(`notes were: ${retrieveNotes()}`)
+  localStorage.setItem(NOTES, "[]")
+}
