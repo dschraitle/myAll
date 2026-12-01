@@ -10,7 +10,7 @@
         "enableMultiJS": true,
         "manifestVersion": 2,
         "messageKeys": [
-            "dummy"
+            "newnote"
         ],
         "projectType": "moddable",
         "resources": {
