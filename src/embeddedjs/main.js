@@ -13,6 +13,7 @@ function stripTrailingPeriod(note) {
   return note.slice(0,-1)
 }
 
+// sends a message to the phone to forward on to the todo app
 function sendMessage(note) {
   const payload = new Map()
   payload.set("newnote", note)
@@ -23,13 +24,15 @@ function sendMessage(note) {
   }
 }
 
-function addNoteFromDictation() {
+// start a dictation session, send the text to the target
+function addNoteFromDictation(target) {
   let dt = new Dictation({
   	onReadable() {
       let note = stripTrailingPeriod(this.read())
   		console.log(`Transcription: ${note}`);
-      sendMessage(note)
+//       sendMessage(note)
 //       saveNote(note)
+      target(note)
       this.close()
   	},
   	onError(e) {
@@ -42,6 +45,7 @@ function addNoteFromDictation() {
   dt.start();
 }
 
+// start an appMessage thing to communicate with phone
 const message = new Message({
   keys: ["newnote"],
   onReadable() {
@@ -59,20 +63,21 @@ const message = new Message({
   }
 });
 
+// just an easy, distinct note
 function getTestNote() {
   return `new note ${new Date().toLocaleString()}`
 }
   
+// start it all up
 const MenuApp = Application.template($ => ({
   skin: new Skin({ fill: "white" }),
   contents: [
     new Menu({
       items: [
-        new Item("Dictate Note", addNoteFromDictation), 
+        new Item("Dictate Todoist", () => addNoteFromDictation(sendMessage)), 
         new Item("Test Note", () => saveNote(getTestNote())),
         new Item("Phone Note", () => sendMessage(getTestNote())), 
-        new Item("X-Delete Note"), 
-        new Item("X-Todoist Task"),
+        new Item("Dictate Local", () => addNoteFromDictation(saveNote)), 
         new Item("Clear Storage", clearNotes)
       ],
       onSelect(item, index) {
