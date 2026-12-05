@@ -9,5 +9,13 @@
       "./menu",
       "./notes"
       ]
-	}
+	},
+  "ffi": {
+        "functions": {
+            "window_stack_pop_all": {
+              "arguments": ["int32_t"],
+              "returns": "void"
+            }
+        }
+  }
 }

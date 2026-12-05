@@ -31,6 +31,9 @@ function createTask(note) {
     })
     .then(function(result){
       console.log(`result: ${JSON.stringify(result)}`)
+      Pebble.sendAppMessage({
+        newnote: 0
+      });
     });
 }
 
