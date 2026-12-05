@@ -4,10 +4,8 @@ import {saveNote, clearNotes} from 'notes'
 import Message from "pebble/message"
   
 console.log("hello, dave");
-var isQuickLaunch = watch.launch.reason == 5 // quicklaunch enum
+const isQuickLaunch = watch.launch.reason == 5 // quicklaunch enum
 console.log(`launch reason:  ${JSON.stringify(watch.launch)}`)
-console.log(`was this a quicklaunch?: ${isQuickLaunch}`)
-// console.log("watch keys: " + JSON.stringify(Object.getOwnPropertyNames(application)));
 
 // dictation likes complete sentences, I'm more informal
 function stripTrailingPeriod(note) {
@@ -83,11 +81,6 @@ function getTestNote() {
   return `new note ${new Date().toLocaleString()}`
 }
 
-function quickNote() {
-  isQuickLaunch = true
-  addNoteFromDictation(sendMessage)
-}
-
 function createMainMenu() {
   // start it all up
   const MenuApp = Application.template($ => ({
@@ -97,7 +90,6 @@ function createMainMenu() {
         items: [
           new Item("Dictate Todoist", () => addNoteFromDictation(sendMessage)), 
           new Item("Test Note", () => saveNote(getTestNote())),
-          new Item("Quick Note", quickNote),
           new Item("Phone Note", () => sendMessage(getTestNote())), 
           new Item("Dictate Local", () => addNoteFromDictation(saveNote)), 
           new Item("Clear Storage", clearNotes)
@@ -111,10 +103,9 @@ function createMainMenu() {
   return new MenuApp();
 }
 
-const backgroundSkin = new Skin({ fill: "white" });
 function createQuickLaunchPlaceholder() {
   const Placeholder = Application.template($ => ({
-    skin: backgroundSkin,
+    skin: new Skin({ fill: "white" }),
     contents: [
       new Label(null, {
         left: 0, right: 0, top: 50,
@@ -130,18 +121,9 @@ function createQuickLaunchPlaceholder() {
       }
     }
   }))
-  
   return new Placeholder()
 }
 
-// const menu = createQuickLaunchPlaceholder()
 const menu = isQuickLaunch ? createQuickLaunchPlaceholder() : createMainMenu();
 
 export default menu;
-
-// // Check how the watchapp was opened
-// if (isQuickLaunch) {
-//   console.log('launching dictation right away for quick launch')
-//   // Immediately trigger your reminder/dictation flow!
-//   addNoteFromDictation(sendMessage)
-// } 
