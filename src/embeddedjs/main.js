@@ -49,6 +49,9 @@ function addNoteFromDictation(target) {
       this.close()
   	}
   })
+  dt.configure({
+    confirm: false
+  })
   
   console.log("Listening...");
   dt.start();
