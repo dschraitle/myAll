@@ -1,7 +1,8 @@
 import Dictation from "pebble/dictation"
 import {Menu, Item} from "menu";
 import {saveNote, clearNotes} from 'notes'
-import Message from "pebble/message"
+import Message from "pebble/message" 
+import Vibes from "pebble/vibes"
   
 console.log("hello, dave");
 const isQuickLaunch = watch.launch.reason == 5 // quicklaunch enum
@@ -57,6 +58,10 @@ function addNoteFromDictation(target) {
   dt.start();
 }
 
+function tryToVibrate() {
+  Vibes.shortPulse()
+}
+
 // start an appMessage thing to communicate with phone
 const message = new Message({
   keys: ["newnote"],
@@ -67,7 +72,9 @@ const message = new Message({
       console.log(key + ": " + value);
     });
     if (msg.get('newnote') == "0") {
+      // the save was successful
       console.log('the note saved successfully')
+      tryToVibrate()
       tryToClose()
     }
   },
