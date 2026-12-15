@@ -1,8 +1,10 @@
 import Dictation from "pebble/dictation"
-import {Menu, Item} from "menu";
-import {saveNote, clearNotes} from 'notes'
 import Message from "pebble/message" 
 import Vibes from "pebble/vibes"
+  
+import {Menu, Item} from "menu";
+import {saveNote, clearNotes} from 'notes'
+import {getSetting, saveSetting, persistSettings} from 'settings'
   
 console.log("hello, dave");
 const isQuickLaunch = watch.launch.reason == 5 // quicklaunch enum
@@ -40,8 +42,6 @@ function addNoteFromDictation(target) {
   	onReadable() {
       let note = stripTrailingPeriod(this.read())
   		console.log(`Transcription: ${note}`);
-//       sendMessage(note)
-//       saveNote(note)
       target(note)
       this.close()
   	},
@@ -51,7 +51,7 @@ function addNoteFromDictation(target) {
   	}
   })
   dt.configure({
-    confirm: false
+    confirm: getSetting('ConfirmDictation')
   })
   
   console.log("Listening...");
@@ -64,7 +64,7 @@ function tryToVibrate() {
 
 // start an appMessage thing to communicate with phone
 const message = new Message({
-  keys: ["newnote"],
+  keys: ["newnote", "ConfirmDictation"],
   onReadable() {
     console.log("reading some data from the phone")
     const msg = this.read();
@@ -76,6 +76,13 @@ const message = new Message({
       console.log('the note saved successfully')
       tryToVibrate()
       tryToClose()
+    }
+    // TODO: handle all config settings in one go to reduce round trips to localStorage
+    if (msg.get('ConfirmDictation') != undefined) {
+      const confirm = msg.get('ConfirmDictation')
+      saveSetting('ConfirmDictation', !!confirm)
+      // TODO: move this to be after all config values have been saved
+      persistSettings()
     }
   },
   onWritable() {

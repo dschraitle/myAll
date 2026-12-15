@@ -1,16 +1,25 @@
 {
     "author": "Schraitle",
-    "dependencies": {},
+    "dependencies": {
+        "@rebble/clay": "^1.0.0"
+    },
     "keywords": [
         "pebble-app"
     ],
     "name": "dave-s-all",
     "pebble": {
+        "capabilities": [
+            "configurable"
+        ],
         "displayName": "Dave's All",
         "enableMultiJS": true,
         "manifestVersion": 2,
         "messageKeys": [
-            "newnote"
+            "newnote",
+            "ConfirmDictation",
+            "FormalPunctuation",
+            "SaveInPast",
+            "ExitAfterQuickLaunch"
         ],
         "projectType": "moddable",
         "resources": {
